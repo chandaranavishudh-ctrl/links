@@ -4,24 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vishudh Chandarana | Links</title>
-  <meta name="description" content="3D Artist & Digital Creator. Explore my interactive 3D portfolio, ArtStation gallery, Instagram renders, and professional profiles." />
+  <meta name="description" content="3D Artist & Digital Creator. Links to my portfolio website, ArtStation, LinkedIn, Instagram, and contact." />
   
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2307070d'/><text x='50' y='68' font-size='60' font-family='Arial' font-weight='900' text-anchor='middle' fill='%2300e5ff'>V</text></svg>" />
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
       --bg: #07070d;
-      --card-bg: rgba(22, 22, 34, 0.65);
-      --card-hover: rgba(0, 229, 255, 0.12);
-      --border: rgba(255, 255, 255, 0.12);
+      --card-bg: rgba(15, 15, 26, 0.88);
+      --card-hover: rgba(0, 229, 255, 0.18);
+      --border: rgba(255, 255, 255, 0.15);
       --border-hover: #00e5ff;
-      --text: #eaeaf5;
-      --muted: #a0a0c0;
+      --text: #ffffff;
+      --muted: #cbd5e1;
       --accent: #00e5ff;
       --accent-glow: rgba(0, 229, 255, 0.35);
     }
@@ -50,12 +50,22 @@
       pointer-events: none;
     }
 
+    /* Dark central overlay to boost text contrast */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(7, 7, 13, 0.75) 0%, rgba(7, 7, 13, 0.95) 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
     /* Main Bio Card Container */
     .bio-container {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 480px;
+      max-width: 440px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -68,11 +78,11 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Avatar Ring */
+    /* Avatar Ring & Image */
     .avatar-wrapper {
       position: relative;
-      width: 108px;
-      height: 108px;
+      width: 110px;
+      height: 110px;
       margin-bottom: 20px;
       border-radius: 50%;
       padding: 3px;
@@ -85,33 +95,35 @@
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      background: var(--bg);
+      background: #0e0e1a;
       display: block;
     }
 
     /* Title & Bio Paragraph */
     .profile-name {
       font-family: 'Orbitron', sans-serif;
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       font-weight: 800;
       letter-spacing: 2px;
       color: #ffffff;
       margin-bottom: 12px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.8);
     }
 
     .profile-bio {
       font-size: 0.92rem;
       color: var(--muted);
       line-height: 1.6;
-      max-width: 420px;
+      max-width: 400px;
       margin-bottom: 26px;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.9);
     }
 
     /* Social Icons Row */
     .social-icons {
       display: flex;
-      gap: 18px;
-      margin-bottom: 32px;
+      gap: 16px;
+      margin-bottom: 30px;
     }
 
     .social-icon-btn {
@@ -126,7 +138,7 @@
       color: var(--text);
       text-decoration: none;
       transition: all 0.3s ease;
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
     }
 
     .social-icon-btn svg {
@@ -142,12 +154,12 @@
       box-shadow: 0 6px 20px var(--accent-glow);
     }
 
-    /* Links Buttons Stack */
+    /* Links Stack */
     .links-stack {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .link-card {
@@ -156,52 +168,39 @@
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 50px;
-      color: var(--text);
+      color: #ffffff;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.95rem;
-      letter-spacing: 0.5px;
+      font-size: 0.98rem;
+      letter-spacing: 0.6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      backdrop-filter: blur(12px);
-      transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      backdrop-filter: blur(16px);
+      transition: all 0.3s ease;
       position: relative;
       overflow: hidden;
-    }
-
-    .link-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.15), transparent);
-      transform: translateX(-100%);
-      transition: transform 0.6s ease;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     }
 
     .link-card:hover {
       border-color: var(--border-hover);
       background: var(--card-hover);
       color: var(--accent);
-      transform: translateY(-3px);
-      box-shadow: 0 10px 30px var(--accent-glow);
-    }
-
-    .link-card:hover::before {
-      transform: translateX(100%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px var(--accent-glow);
     }
 
     .link-card.primary-link {
-      background: linear-gradient(90deg, rgba(0, 229, 255, 0.2), rgba(138, 92, 255, 0.2));
-      border-color: rgba(0, 229, 255, 0.4);
+      background: linear-gradient(90deg, rgba(0, 229, 255, 0.25), rgba(138, 92, 255, 0.25));
+      border-color: rgba(0, 229, 255, 0.5);
     }
 
     /* Footer */
     .bio-footer {
-      margin-top: 40px;
+      margin-top: 36px;
       font-size: 0.75rem;
-      color: rgba(255, 255, 255, 0.35);
+      color: rgba(255, 255, 255, 0.4);
       letter-spacing: 1.5px;
       text-transform: uppercase;
     }
@@ -210,14 +209,14 @@
 
 <body>
 
-  <!-- Live 3D Particle & Geometry Background -->
+  <!-- Background Canvas -->
   <canvas id="bg-canvas"></canvas>
 
   <main class="bio-container">
     
     <!-- Profile Avatar -->
     <div class="avatar-wrapper">
-      <img src="images/me.jpg" alt="Vishudh Chandarana" class="avatar-img" onerror="this.src='https://via.placeholder.com/150/0e0e1a/00e5ff?text=VC'" />
+      <img src="image/me.jpg" alt="Vishudh Chandarana" class="avatar-img" onerror="this.src='images/me.jpg'" />
     </div>
 
     <!-- Name & Bio -->
@@ -249,19 +248,19 @@
     <!-- Link Buttons Stack -->
     <div class="links-stack">
       <a href="https://portfolio-guv4.vercel.app/" target="_blank" rel="noopener" class="link-card primary-link">
-        🌐 3D Interactive Portfolio Website
+        Vishudh website
       </a>
       <a href="https://www.artstation.com/chandaranavishudh8" target="_blank" rel="noopener" class="link-card">
-        🎨 Full Artwork Gallery (ArtStation)
-      </a>
-      <a href="https://www.instagram.com/vishudh__" target="_blank" rel="noopener" class="link-card">
-        📸 Instagram Renders &amp; Behind-the-Scenes
+        Artstation
       </a>
       <a href="https://www.linkedin.com/in/vishudh-chandarana-83124b2a6/" target="_blank" rel="noopener" class="link-card">
-        💼 Professional Profile (LinkedIn)
+        LinkedIn
+      </a>
+      <a href="https://www.instagram.com/vishudh__" target="_blank" rel="noopener" class="link-card">
+        Instagram
       </a>
       <a href="mailto:chandaranavishudh@gmail.com" class="link-card">
-        ✉️ Contact for Work &amp; Collaborations
+        Email
       </a>
     </div>
 
@@ -271,11 +270,11 @@
 
   </main>
 
-  <!-- Three.js Engine for Live 3D Mesh & Starfield -->
+  <!-- Three.js Engine for Subtle Background -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <script>
-    /* ---------- Interactive 3D Canvas ---------- */
+    /* ---------- Ambient 3D Background ---------- */
     const canvas = document.getElementById('bg-canvas');
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -283,32 +282,32 @@
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.z = 7;
+    camera.position.z = 8;
 
-    // Glowing Geometric Mesh
-    const geometry = new THREE.TorusKnotGeometry(1.5, 0.4, 120, 16);
+    // Subtly scaled & dimmed background geometry
+    const geometry = new THREE.TorusKnotGeometry(1.2, 0.35, 100, 14);
     const material = new THREE.MeshBasicMaterial({
       color: 0x00e5ff,
       wireframe: true,
       transparent: true,
-      opacity: 0.25
+      opacity: 0.12
     });
     const knot = new THREE.Mesh(geometry, material);
     scene.add(knot);
 
-    // Ambient Particle Field
-    const count = 700;
+    // Subtle Particle Stars
+    const count = 500;
     const pos = new Float32Array(count * 3);
-    for (let i = 0; i < count * 3; i++) pos[i] = (Math.random() - 0.5) * 26;
+    for (let i = 0; i < count * 3; i++) pos[i] = (Math.random() - 0.5) * 28;
     const pGeo = new THREE.BufferGeometry();
     pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     const particles = new THREE.Points(
       pGeo,
-      new THREE.PointsMaterial({ color: 0x8a5cff, size: 0.035, transparent: true, opacity: 0.65 })
+      new THREE.PointsMaterial({ color: 0x8a5cff, size: 0.03, transparent: true, opacity: 0.4 })
     );
     scene.add(particles);
 
-    // Mouse Interaction
+    // Mouse Parallax
     let mx = 0, my = 0;
     window.addEventListener('mousemove', e => {
       mx = (e.clientX / window.innerWidth - 0.5) * 2;
@@ -319,12 +318,12 @@
       requestAnimationFrame(animate);
       const t = performance.now() * 0.0003;
 
-      knot.rotation.x = t * 0.9;
-      knot.rotation.y = t * 1.3;
-      particles.rotation.y = t * 0.18;
+      knot.rotation.x = t * 0.8;
+      knot.rotation.y = t * 1.1;
+      particles.rotation.y = t * 0.15;
 
-      camera.position.x += (mx * 0.6 - camera.position.x) * 0.04;
-      camera.position.y += (-my * 0.6 - camera.position.y) * 0.04;
+      camera.position.x += (mx * 0.4 - camera.position.x) * 0.04;
+      camera.position.y += (-my * 0.4 - camera.position.y) * 0.04;
       camera.lookAt(0, 0, 0);
 
       renderer.render(scene, camera);
