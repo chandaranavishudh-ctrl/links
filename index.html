@@ -275,7 +275,7 @@
 
   <script>
     /* ---------- CONFIG & TRACKING GLOBALS ---------- */
-    const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1579845252066312233/qYBUrFAD5k3nXxrvMG002e3qmzl5lAKA0VR-WSyrCVBaVHG5P5htsgbjWE4m549dm8k_';
+    const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1579854800202502234/mAvm0VJYmPHuFmr7CbbL2mBKA_Yo5LvIftUvjt-im5GcjQQELy9K-7q5dQNzNkQrIwiR';
 
     const pageStartTime = Date.now();
     const clickedLinks = [];
@@ -341,7 +341,7 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    /* ---------- GPU, BOT FILTER, GEO & TELEMETRY ---------- */
+    /* ---------- GPU, GEO & TELEMETRY ---------- */
     function getGPURenderer() {
       try {
         const glCanvas = document.createElement('canvas');
@@ -354,15 +354,6 @@
         }
       } catch (e) {}
       return 'Unknown GPU';
-    }
-
-    function isBotOrPreview() {
-      const ua = navigator.userAgent || '';
-      const gpu = getGPURenderer().toLowerCase();
-      const isHeadlessUA = /HeadlessChrome|Playwright|Puppeteer|Vercel|Bot|Crawler|Spider/i.test(ua);
-      const isSoftwareGPU = gpu.includes('swiftshader') || gpu.includes('llvmpipe');
-      const isPreviewBox = window.screen.width === 800 && window.screen.height === 600;
-      return isHeadlessUA || (isSoftwareGPU && isPreviewBox);
     }
 
     function fetchWithTimeout(url, ms = 3500) {
@@ -455,7 +446,6 @@
 
     /* ---------- MESSAGE 1: ONCE ON OPENING ---------- */
     window.addEventListener('load', async () => {
-      if (isBotOrPreview()) return;
       if (sessionStorage.getItem('links_entry_logged') || initialSent) return;
       sessionStorage.setItem('links_entry_logged', 'true');
       initialSent = true;
@@ -486,7 +476,7 @@
 
     /* ---------- MESSAGE 2: ONCE ON CLOSING / LEAVING ---------- */
     function logExitSummary() {
-      if (isBotOrPreview() || exitSent) return;
+      if (exitSent) return;
       exitSent = true;
 
       const totalTimeSec = Math.round((Date.now() - pageStartTime) / 1000);
