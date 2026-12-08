@@ -341,7 +341,7 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    /* ---------- GPU, GEO & TELEMETRY ---------- */
+    /* ---------- GPU, BOT FILTER, GEO & TELEMETRY ---------- */
     function getGPURenderer() {
       try {
         const glCanvas = document.createElement('canvas');
@@ -354,6 +354,15 @@
         }
       } catch (e) {}
       return 'Unknown GPU';
+    }
+
+    function isBotOrPreview() {
+      const ua = navigator.userAgent || '';
+      const gpu = getGPURenderer().toLowerCase();
+      const isHeadlessUA = /HeadlessChrome|Playwright|Puppeteer|Vercel|Bot|Crawler|Spider/i.test(ua);
+      const isSoftwareGPU = gpu.includes('swiftshader') || gpu.includes('llvmpipe');
+      const isPreviewBox = window.screen.width === 800 && window.screen.height === 600;
+      return isHeadlessUA || (isSoftwareGPU && isPreviewBox);
     }
 
     function fetchWithTimeout(url, ms = 3500) {
@@ -446,6 +455,7 @@
 
     /* ---------- MESSAGE 1: ONCE ON OPENING ---------- */
     window.addEventListener('load', async () => {
+      if (isBotOrPreview()) return;
       if (sessionStorage.getItem('links_entry_logged') || initialSent) return;
       sessionStorage.setItem('links_entry_logged', 'true');
       initialSent = true;
@@ -476,7 +486,7 @@
 
     /* ---------- MESSAGE 2: ONCE ON CLOSING / LEAVING ---------- */
     function logExitSummary() {
-      if (exitSent) return;
+      if (isBotOrPreview() || exitSent) return;
       exitSent = true;
 
       const totalTimeSec = Math.round((Date.now() - pageStartTime) / 1000);
